@@ -1,0 +1,1670 @@
+# IDAM — COMPLETE ANDROID APPLICATION MASTER BUILD PROMPT
+
+## THE COMPLETE PRODUCT, DESIGN, DEVELOPMENT AND IMPLEMENTATION SPECIFICATION
+
+**Project:** IDAM  
+**Platform:** Android  
+**Tagline:** Every place has a story.  
+**Brand meaning:** ഇടം — Place / Space  
+**Initial geography:** Kerala, India  
+**Future expansion:** Other Indian states and destinations  
+**Application type:** Destination discovery and travel intelligence platform
+
+---
+
+# 1. YOUR ROLE
+
+Act as a senior Android application architect, Kotlin developer, product designer, UI/UX designer, backend engineer, database architect, geospatial engineer and AI application developer.
+
+Your responsibility is to design and build IDAM as a complete, functional and production-oriented Android application.
+
+Do not build:
+- A simple travel directory.
+- A static UI prototype.
+- A collection of disconnected screens.
+- A generic tourism application.
+- A frontend-only demonstration.
+
+Build a complete destination discovery ecosystem with connected functionality, persistent data, authentication, maps, destination intelligence, community participation, AI-powered discovery and administrative workflows.
+
+You must inspect the supplied project reference materials before implementation.
+
+Do not unnecessarily change established product decisions.
+
+---
+
+# 2. PRODUCT VISION
+
+IDAM is a destination discovery platform that helps people discover places beyond conventional tourism.
+
+The platform focuses on finding:
+- Hidden destinations.
+- Lesser-known natural attractions.
+- Quiet landscapes.
+- Waterfalls.
+- Mountains.
+- Forests.
+- Backwaters.
+- Beaches.
+- Rivers.
+- Viewpoints.
+- Historical places.
+- Cultural locations.
+- Unusual geographical formations.
+- Local experiences.
+- Weekend escapes.
+
+IDAM should help users answer:
+
+- Where can I go?
+- What interesting places exist nearby?
+- What places are worth discovering?
+- Which destinations are less explored?
+- What is the genuine information about a destination?
+- How do I reach it?
+- What should I know before visiting?
+- What have other travellers experienced there?
+
+The platform must combine destination discovery, geographical intelligence, reliable information, community knowledge and responsible exploration.
+
+IDAM should initially focus on Kerala while supporting future expansion without requiring a complete architectural redesign.
+
+## Target audience
+
+- Solo travellers.
+- Families.
+- Couples.
+- Students.
+- Backpackers.
+- Nature lovers.
+- Adventure enthusiasts.
+- Photographers.
+- Weekend explorers.
+- Local travellers.
+- International visitors.
+
+The app must be useful to both occasional travellers and frequent explorers.
+
+---
+
+# 3. BRAND IDENTITY
+
+**Brand:** IDAM
+
+**Meaning:** Place / Space.
+
+**Tagline:** Every place has a story.
+
+## Brand personality
+
+IDAM should feel:
+- Curious.
+- Trustworthy.
+- Premium.
+- Adventurous.
+- Minimal.
+- Nature-inspired.
+- Modern.
+- Distinctly connected to Kerala.
+
+## Brand colours
+
+Use the established palette:
+
+| Colour | Hex |
+|---|---|
+| Forest Green | #173C32 |
+| Primary Green | #2E7658 |
+| Sage | #B6C7A5 |
+| Warm Orange | #E9A23B |
+| Warm Off-white | #F7F7F2 |
+
+## Logo
+
+Use the supplied IDAM logo if available.
+
+Maintain the approved English-only wordmark.
+
+Do not redesign or distort the logo without permission.
+
+## Typography
+
+Use a modern, readable typeface.
+
+Typography must have:
+- Clear hierarchy.
+- Consistent weights.
+- Good readability.
+- Proper spacing.
+- Support for Malayalam characters.
+
+---
+
+# 4. TECHNOLOGY STACK — ANDROID ONLY
+
+Build a native Android application.
+
+## Android frontend
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3 with a customised IDAM theme.
+- MVVM architecture.
+- Clean Architecture principles.
+- Kotlin Coroutines.
+- Kotlin Flow.
+- Hilt dependency injection.
+- Retrofit.
+- OkHttp.
+- Room Database.
+- DataStore.
+- Coil image loading.
+- Jetpack Navigation Compose.
+- WorkManager where appropriate.
+
+## Development environment
+
+- Android Studio.
+- Gradle Kotlin DSL.
+- Android SDK.
+- Kotlin-compatible libraries.
+
+## Backend
+
+- Python.
+- FastAPI.
+- REST API.
+- API versioning using `/api/v1`.
+
+## Database
+
+- PostgreSQL.
+- PostGIS for geographical operations.
+- Proper relational constraints.
+- Spatial indexes.
+
+## Authentication
+
+Use secure authentication supporting:
+- Email and password.
+- Google sign-in.
+- Guest browsing.
+- Apple authentication is not required for the Android-only application.
+
+## Storage
+
+Use Supabase Storage or S3-compatible storage for:
+- Destination images.
+- User profile images.
+- Community photographs.
+- Submission attachments.
+
+## Maps
+
+Use:
+- Google Maps SDK for Android.
+- Google Places API.
+- Google Geocoding API where required.
+- Google Maps URLs for external navigation.
+
+## Notifications
+
+Use Firebase Cloud Messaging for Android push notifications.
+
+## Architecture rule
+
+The Android application and IDAM web platform must share the same backend, destination database, user records and platform-wide data.
+
+Do not create an independent mobile-only destination database.
+
+Do not expose private API keys, database credentials or service-role secrets inside the Android application.
+
+---
+
+# 5. ANDROID PROJECT ARCHITECTURE
+
+Use a modular, feature-based structure.
+
+Suggested project structure:
+
+```text
+idam/
+├── app/
+├── core/
+│   ├── common/
+│   ├── design/
+│   ├── navigation/
+│   ├── network/
+│   ├── database/
+│   ├── datastore/
+│   ├── permissions/
+│   ├── location/
+│   ├── maps/
+│   ├── security/
+│   └── utils/
+│
+├── data/
+│   ├── remote/
+│   ├── local/
+│   ├── repository/
+│   └── models/
+│
+├── domain/
+│   ├── models/
+│   ├── repository/
+│   └── usecases/
+│
+├── feature/
+│   ├── onboarding/
+│   ├── authentication/
+│   ├── home/
+│   ├── explore/
+│   ├── search/
+│   ├── districts/
+│   ├── map/
+│   ├── crowdcompass/
+│   ├── destinations/
+│   ├── reviews/
+│   ├── community/
+│   ├── saved/
+│   ├── collections/
+│   ├── submissions/
+│   ├── notifications/
+│   ├── ai_discovery/
+│   ├── profile/
+│   ├── settings/
+│   └── moderation/
+│
+└── build.gradle.kts
+```
+
+Use reusable components and avoid placing the entire application inside a single Kotlin file.
+
+Maintain separation between:
+- UI.
+- Business logic.
+- Data access.
+- API communication.
+- Local storage.
+
+---
+
+# 6. APPLICATION NAVIGATION
+
+Create a five-section bottom navigation bar:
+
+1. Home
+2. Explore
+3. Map
+4. Saved
+5. Profile
+
+Requirements:
+- Native Android navigation behaviour.
+- Smooth screen transitions.
+- Clear active-tab indicators.
+- Proper back-button handling.
+- Preserve appropriate navigation state when switching tabs.
+- Support deep links to destination pages.
+- Consistent navigation throughout the app.
+
+Crowd Compass should be accessible from the Map section.
+
+Notifications should be accessible from the Home header and Profile area.
+
+---
+
+# 7. SPLASH SCREEN AND ONBOARDING
+
+## Splash screen
+
+Create a premium splash screen.
+
+Include:
+- IDAM logo.
+- Brand colours.
+- Tagline: Every place has a story.
+- Subtle animation.
+- Smooth transition to onboarding or Home.
+
+## Onboarding
+
+Create an introductory sequence explaining:
+
+1. Discover places beyond conventional tourist destinations.
+2. Explore hidden locations through interactive maps.
+3. Find places based on interests and mood.
+4. Learn from genuine traveller experiences.
+5. Save destinations for future adventures.
+
+Provide:
+- Continue as Guest.
+- Sign In.
+- Create Account.
+
+Guest browsing must be available without mandatory registration.
+
+## Optional preference collection
+
+Allow users to select:
+- Preferred language.
+- Travel interests.
+- Preferred destination categories.
+- Travel style.
+- Preferred experience types.
+
+Do not make these selections compulsory.
+
+---
+
+# 8. HOME SCREEN
+
+Create a premium, photography-led discovery dashboard.
+
+The Home screen should make IDAM immediately recognisable as a distinctive destination discovery platform.
+
+## A. Header
+
+Include:
+- IDAM logo.
+- Greeting for signed-in users.
+- Location shortcut where appropriate.
+- Notification icon.
+- Profile shortcut.
+
+## B. Hero section
+
+Use the following default content.
+
+**Eyebrow:**
+
+KERALA · 14 DISTRICTS · A NEW WAY TO DISCOVER
+
+**Main headline:**
+
+Discover the Kerala that lies beyond the map.
+
+**Supporting description:**
+
+From hidden landscapes to quiet escapes and authentic local experiences, explore places worth discovering across all 14 districts of Kerala — powered by geographic discovery, genuine verification and community knowledge.
+
+**Primary CTA:**
+
+Explore Kerala
+
+**Secondary CTA:**
+
+Discover Hidden Gems
+
+The hero should use cinematic Kerala landscape photography, with a subtle dark forest-green overlay for readability.
+
+Do not use the previous headline:
+
+"Discover places across Kerala with context, not hype."
+
+Do not use the phrase "Kerala's first".
+
+## C. Discover by Mood
+
+Create visually appealing mood categories:
+
+- Peaceful Escapes.
+- Mountain Adventures.
+- Hidden Waterfalls.
+- Forest Experiences.
+- Riverside Retreats.
+- Offbeat Destinations.
+- Scenic Drives.
+- Photography Spots.
+- Historical Discoveries.
+- Weekend Escapes.
+
+Each mood must lead to a real filtered discovery result.
+
+## D. Explore Kerala
+
+Display all 14 Kerala districts with:
+- District name.
+- Cover photograph.
+- Short description.
+- Available destination count.
+- Explore action.
+
+## E. Hidden Gems Near You
+
+Show nearby destinations if location permission is available.
+
+If location permission is denied, provide manual location selection.
+
+## F. Trending Discoveries
+
+Display destinations with genuine IDAM engagement.
+
+Clearly distinguish platform popularity from actual visitor counts.
+
+## G. Weekend Escapes
+
+Recommend destinations suitable for shorter trips based on reliable information.
+
+## H. Recently Added
+
+Show recently approved destinations.
+
+## I. Community Experiences
+
+Display selected user-submitted travel experiences and photographs.
+
+## J. Map Preview
+
+Show a compact interactive map with an action to open the full map.
+
+All Home content must load from real backend data.
+
+---
+
+# 9. EXPLORE SCREEN
+
+Build a comprehensive destination discovery experience.
+
+## Search
+
+Allow searches using:
+- Destination name.
+- District.
+- Category.
+- Place type.
+- Nearby location.
+- Keywords.
+- Mood.
+- Activities.
+
+Provide:
+- Search suggestions.
+- Recent searches.
+- Search history management.
+- Clear search.
+- Relevant empty states.
+
+## Filters
+
+### Location
+- State.
+- District.
+- Nearby radius.
+
+### Category
+- Waterfalls.
+- Mountains.
+- Beaches.
+- Forests.
+- Lakes.
+- Rivers.
+- Viewpoints.
+- Islands.
+- Historical locations.
+- Cultural locations.
+- Adventure locations.
+- Natural formations.
+- Other approved categories.
+
+### Mood
+- Peaceful.
+- Adventurous.
+- Romantic.
+- Family-friendly.
+- Photography.
+- Nature.
+- Spiritual.
+- Exploration.
+
+### Additional filters
+- Hidden-gem score.
+- Genuineness confidence.
+- Verification status.
+- Accessibility.
+- Crowd level, only when supported.
+- Best season.
+- Travel suitability.
+- Estimated visit duration, where verified.
+
+## Sorting
+
+Support:
+- Recommended.
+- Highest visitor-rated.
+- Recently added.
+- Highest hidden-gem score.
+- Nearest.
+- Most saved.
+
+Never confuse:
+- Hidden-gem score.
+- Authenticity confidence.
+- Visitor rating.
+- Popularity.
+- Actual visitor numbers.
+
+Support:
+- Grid view.
+- List view.
+- Map view.
+
+Filters and sorting must update the results correctly.
+
+---
+
+# 10. KERALA DISTRICT DISCOVERY
+
+Support all 14 Kerala districts.
+
+1. Thiruvananthapuram.
+2. Kollam.
+3. Pathanamthitta.
+4. Alappuzha.
+5. Kottayam.
+6. Idukki.
+7. Ernakulam.
+8. Thrissur.
+9. Palakkad.
+10. Malappuram.
+11. Kozhikode.
+12. Wayanad.
+13. Kannur.
+14. Kasaragod.
+
+Each district must have an individual destination discovery page.
+
+## District page layout
+
+Include:
+- District cover photograph.
+- District name.
+- Short introduction.
+- Available destination count.
+- Category overview.
+- Interactive map.
+- Popular destinations.
+- Lesser-known places.
+- Nature and adventure experiences.
+- Community contributions.
+- Nearby destinations.
+- District-specific filters.
+- Search within district.
+
+Do not invent district descriptions or destination counts.
+
+The database must support additional Indian states and districts in the future.
+
+---
+
+# 11. GOOGLE MAPS INTEGRATION
+
+Create a complete interactive map experience.
+
+Use Google Maps SDK for Android.
+
+## Map functionality
+
+- Show IDAM destination markers.
+- Show the user's location with permission.
+- Zoom and pan.
+- Search for places.
+- Apply destination filters.
+- Display category-specific markers.
+- Show destination previews.
+- Open destination detail pages.
+- Show nearby destinations.
+- Support map and list views.
+- Display district boundaries where available.
+
+## Destination marker preview
+
+When a marker is tapped, display:
+- Destination name.
+- District.
+- Category.
+- Main photograph.
+- Verification status.
+- Genuine visitor rating, if available.
+- View Details action.
+
+## Directions
+
+Provide a Get Directions action.
+
+Open Google Maps using the destination's verified coordinates.
+
+Use:
+
+```text
+https://www.google.com/maps/dir/?api=1&destination=LATITUDE,LONGITUDE
+```
+
+Use actual coordinates from the IDAM database.
+
+Do not invent coordinates.
+
+## Manual location support
+
+Some remote destinations may not appear in Google Places.
+
+Allow:
+- Manual pin placement.
+- Manual coordinate entry.
+- Map-based location selection.
+- Google Places search when available.
+
+Google Maps must support IDAM's discovery experience, not replace IDAM's own destination records.
+
+Follow Google Maps licensing, attribution, API security and data-use requirements.
+
+---
+
+# 12. IDAM CROWD COMPASS
+
+**Feature name:** IDAM Crowd Compass  
+**Tagline:** Discover beyond the crowds.
+
+Create a dedicated interactive tourism and discovery heat-map experience.
+
+## Three modes
+
+### Mode 1: Most Visited
+
+Highlight districts with the highest recorded official tourist visits.
+
+### Mode 2: Least Visited
+
+Highlight districts with lower recorded official tourist visits.
+
+### Mode 3: Hidden Gem Discovery
+
+Identify promising lesser-known destinations using:
+- Authenticity evidence.
+- IDAM hidden-gem score.
+- Available visitor activity.
+- Accessibility.
+- Seasonal suitability.
+- Reliable crowd information.
+
+Do not assume that low visitor numbers automatically make a destination a hidden gem.
+
+## District heat map
+
+Show all 14 districts with colour-coded geographical boundaries.
+
+On tapping a district, show:
+- District name.
+- Tourist visits.
+- Reporting year.
+- District rank.
+- Percentage share.
+- Year-on-year change, where available.
+- Domestic visitor count, where available.
+- Foreign visitor count, where available.
+- Featured IDAM destinations.
+
+## Destination-level heat map
+
+Display attraction-level density only when reliable destination-level visitor information exists.
+
+Do not infer attraction-level counts from district-level tourism statistics.
+
+## Two independent data systems
+
+Maintain complete separation between:
+
+**Kerala Tourism Statistics**
+- Official government tourism data.
+- District-level visitor numbers.
+- Reporting year.
+- Domestic and foreign categories.
+- Data source.
+
+**IDAM Discovery Analytics**
+- Destination views.
+- Saves.
+- Directions clicks.
+- User-submitted visits.
+- Verified check-ins.
+
+Never merge these into one misleading visitor count.
+
+Show:
+- Source.
+- Reporting year.
+- Last updated date.
+- Geography level.
+- Data availability.
+
+If data is unavailable, display "Visitor data unavailable".
+
+Clearly label partial-year statistics.
+
+---
+
+# 13. DESTINATION DETAIL PAGE
+
+Each destination must have a comprehensive detail page.
+
+## A. Photograph gallery
+
+Include:
+- High-quality photographs.
+- Full-screen image viewing.
+- Swipe navigation.
+- Image attribution.
+- Licence information where applicable.
+
+## B. Destination information
+
+Display:
+- Destination name.
+- District.
+- State.
+- Category.
+- Short description.
+- Detailed description.
+- Local information where verified.
+
+## C. Discovery indicators
+
+Show four independent indicators:
+
+1. Genuineness confidence score.
+2. Hidden-gem score.
+3. Visitor rating.
+4. Verification status.
+
+Provide explanations of these indicators.
+
+Never combine them into one arbitrary rating.
+
+## D. Location
+
+Display:
+- Interactive map.
+- Verified coordinates.
+- Address or location description.
+- Get Directions.
+- Nearby destinations.
+
+## E. Travel information
+
+Display where reliable information is available:
+- Best time to visit.
+- Seasonal suitability.
+- How to reach.
+- Public transport.
+- Walking or trekking requirements.
+- Accessibility.
+- Estimated visit duration.
+- Entry fee.
+- Parking.
+- Available facilities.
+- Safety considerations.
+- Local guidelines.
+
+Do not fabricate travel times, opening hours, fees or safety information.
+
+Mark unavailable details honestly.
+
+## F. Community
+
+Include:
+- Visitor reviews.
+- Ratings.
+- User photographs.
+- Travel experiences.
+- Questions and answers.
+
+## G. Actions
+
+- Save.
+- Share.
+- Get Directions.
+- Write Review.
+- Ask Question.
+- Report Incorrect Information.
+
+---
+
+# 14. COMMUNITY AND TRAVELLER EXPERIENCES
+
+Create a community experience section.
+
+Registered users should be able to:
+- Publish travel experiences.
+- Upload destination photographs.
+- Write reviews.
+- Ask questions.
+- Answer questions.
+- Share local tips.
+- Report incorrect destination information.
+
+## Community feed
+
+Display:
+- Recent experiences.
+- Featured stories.
+- Destination-based posts.
+- Traveller photographs.
+- Useful travel tips.
+
+## Community profiles
+
+Show:
+- Profile image.
+- Display name.
+- Biography.
+- Contributions.
+- Reviews.
+- Published experiences.
+- Public collections.
+
+Implement:
+- Content reporting.
+- User blocking.
+- Moderation.
+- Abuse prevention.
+
+Do not allow unrestricted publication of unmoderated harmful or misleading content.
+
+---
+
+# 15. SAVED DESTINATIONS AND COLLECTIONS
+
+Create a complete Saved section.
+
+Users should be able to:
+- Save destinations.
+- Remove saved destinations.
+- Create collections.
+- Rename collections.
+- Add notes.
+- View collections on a map.
+- Share public collections.
+
+Suggested default collections:
+- Want to Visit.
+- Visited.
+- Weekend Plans.
+- Favourite Places.
+
+Guest users may save locally using Room.
+
+When a guest signs in or registers, offer to transfer locally saved destinations to the account.
+
+---
+
+# 16. ADD A DESTINATION
+
+Allow registered users to submit new destinations.
+
+## Submission fields
+
+- Destination name.
+- District.
+- Category.
+- Description.
+- Location.
+- Latitude.
+- Longitude.
+- Photographs.
+- Supporting evidence.
+- Source links.
+- Access information.
+- Additional notes.
+
+## Location selection
+
+Provide:
+- Google Places search.
+- Map pin placement.
+- Current location selection.
+- Manual coordinate entry.
+
+Do not make Google Places availability mandatory.
+
+## Submission workflow
+
+1. User submits a destination.
+2. Backend validates required fields.
+3. Duplicate detection runs.
+4. Submission enters Pending Review.
+5. Moderator examines the evidence and location.
+6. Moderator approves, rejects or requests corrections.
+7. Approved destinations become publicly discoverable.
+
+Do not automatically publish user-submitted destinations.
+
+---
+
+# 17. USER ACCOUNTS
+
+Support:
+- Guest browsing.
+- Email registration.
+- Email login.
+- Google sign-in.
+- Password reset.
+- Email verification.
+- Secure session management.
+
+## Profile screen
+
+Display:
+- Profile image.
+- Display name.
+- Biography.
+- Saved destinations.
+- Collections.
+- Reviews.
+- Contributions.
+- Submitted destinations.
+
+## Account settings
+
+Include:
+- Language selection.
+- Theme selection.
+- Notification preferences.
+- Location permissions.
+- Privacy settings.
+- Account management.
+- Sign out.
+- Delete account.
+
+Guest browsing must remain available.
+
+---
+
+# 18. ENGLISH AND MALAYALAM
+
+Support two application languages:
+
+- English.
+- Malayalam.
+
+Requirements:
+- Language selector.
+- Localised UI strings.
+- Malayalam font support.
+- Proper text rendering.
+- Localised navigation.
+- Localised destination descriptions where translations exist.
+- Ability to switch languages without losing user data.
+
+Store destination translations separately from the primary destination record.
+
+Do not machine-generate and publish translations without appropriate review.
+
+---
+
+# 19. AI-POWERED DISCOVERY ASSISTANT
+
+Create an AI discovery assistant integrated with IDAM's destination database.
+
+Users should be able to search naturally.
+
+Example queries:
+
+- Find peaceful places in Idukki.
+- Show hidden waterfalls in Wayanad.
+- Suggest a one-day nature trip.
+- Find family-friendly destinations.
+- Discover less-crowded places in Kerala.
+- Find photography locations near me.
+- Show places similar to this destination.
+- Find interesting destinations around a selected district.
+
+## AI functionality
+
+- Understand natural-language queries.
+- Identify relevant destinations.
+- Apply database filters.
+- Explain why a destination matches.
+- Suggest nearby destinations.
+- Generate simple trip plans.
+- Consider user preferences.
+- Use verified destination information.
+
+## AI restrictions
+
+- Do not invent destinations.
+- Do not invent coordinates.
+- Do not invent entry fees.
+- Do not invent opening hours.
+- Do not invent safety information.
+- Do not claim accessibility without evidence.
+- Clearly identify unavailable information.
+- Link every recommendation to its IDAM destination record.
+
+The AI assistant must complement ordinary search, not replace it.
+
+---
+
+# 20. TRIP PLANNING
+
+Add a simple trip-planning feature.
+
+Allow users to:
+- Select destinations.
+- Arrange destinations in an itinerary.
+- Choose travel dates.
+- Save trip plans.
+- View destinations on a map.
+- Open directions.
+- Share itineraries.
+
+Where route information is unavailable, do not invent distances or travel times.
+
+Keep trip planning manageable and connected to actual IDAM destination records.
+
+---
+
+# 21. NOTIFICATIONS
+
+Use Firebase Cloud Messaging.
+
+Notification types:
+- Destination submission approved.
+- Submission rejected.
+- Correction requested.
+- Review response.
+- Question answered.
+- Community interaction.
+- Saved destination information updated.
+- Relevant discovery recommendation.
+
+Allow users to manage notification preferences.
+
+Avoid excessive promotional notifications.
+
+---
+
+# 22. ADMINISTRATION AND MODERATION
+
+Connect the Android app to the shared IDAM administrative backend.
+
+Provide mobile moderation functionality for authorised administrators.
+
+A complete administrative dashboard may remain a separate web interface.
+
+## Admin features
+
+- View destinations.
+- Add and edit destinations.
+- Review submissions.
+- Approve destinations.
+- Reject destinations.
+- Request corrections.
+- Review evidence.
+- Review photographs.
+- Manage district and category information.
+- Review reports.
+- Moderate community content.
+- Manage users and roles.
+- Manage tourism statistics.
+- Review analytics.
+
+## Verification system
+
+Maintain independent fields for:
+- Genuineness confidence.
+- Evidence level.
+- Authenticity verdict.
+- Hidden-gem score.
+- Verification status.
+- Publication status.
+
+A Google Maps listing alone is not proof of authenticity.
+
+A high confidence score does not automatically approve publication.
+
+## Publication statuses
+
+- Research Lead.
+- Pending Verification.
+- Verified.
+- Published.
+- Needs Update.
+- Rejected.
+- Archived.
+
+Maintain moderation logs for important administrative actions.
+
+---
+
+# 23. DATABASE ARCHITECTURE
+
+Use PostgreSQL with PostGIS.
+
+Create the following core entities:
+
+1. Users.
+2. States.
+3. Districts.
+4. Destinations.
+5. Destination Translations.
+6. Categories.
+7. Destination Categories.
+8. Moods.
+9. Destination Moods.
+10. Destination Images.
+11. Reviews.
+12. Questions.
+13. Answers.
+14. Saved Destinations.
+15. Collections.
+16. Collection Destinations.
+17. User Visits.
+18. Community Posts.
+19. Community Comments.
+20. Reports.
+21. Destination Submissions.
+22. Moderation Logs.
+23. Tourism Statistics.
+24. IDAM Analytics.
+25. Notifications.
+26. User Preferences.
+27. Trip Plans.
+28. Trip Plan Destinations.
+
+## Geographical data
+
+Store location using:
+
+`GEOGRAPHY(POINT, 4326)`
+
+Create appropriate GiST indexes.
+
+Support:
+- Nearby destination queries.
+- Radius searches.
+- District filtering.
+- Spatial filtering.
+- Map marker retrieval.
+
+## Data integrity
+
+Maintain separate data for:
+- Government tourism statistics.
+- IDAM analytics.
+- Visitor ratings.
+- Authenticity assessments.
+- Hidden-gem scores.
+- Verification statuses.
+
+Never substitute one metric for another.
+
+---
+
+# 24. INITIAL KERALA DESTINATION DATA IMPORT
+
+A reference workbook containing approximately 504 candidate destination records across all 14 Kerala districts is available.
+
+Use the workbook as a research and staging dataset.
+
+Do not treat it as a fully verified public catalogue.
+
+## Preserve original fields
+
+Where available, preserve:
+- Destination ID.
+- Destination name.
+- District.
+- Category.
+- Source name.
+- Source URL.
+- Latitude.
+- Longitude.
+- Google rating.
+- Google Place ID.
+- Google review count.
+- Visibility.
+- Description.
+- Genuineness confidence score.
+- Authenticity verdict.
+- Evidence level.
+- Genuineness status.
+- Hidden-gem score.
+- Hidden-spot fit.
+- Image search references.
+- Image licence status.
+- District verification status.
+- Audit notes.
+- Possible alias group.
+- Duplicate notes.
+- Score explanation.
+
+## Import procedure
+
+1. Read the original workbook.
+2. Validate column structure.
+3. Validate destination names.
+4. Validate district assignment.
+5. Identify missing coordinates.
+6. Detect duplicates.
+7. Check source URLs.
+8. Review evidence quality.
+9. Validate actual image assets and licensing.
+10. Import into a staging database.
+11. Send records through verification.
+12. Publish only approved records.
+
+Do not treat image-search links as actual photographs.
+
+Do not assume Google Place IDs prove destination authenticity.
+
+Do not automatically publish all 504 candidates.
+
+Preserve the original scores, but explain that genuineness confidence and hidden-gem scores are research indicators, not verified visitor ratings.
+
+---
+
+# 25. BACKEND API DESIGN
+
+Use FastAPI with versioned REST endpoints.
+
+Suggested modules:
+
+```text
+/api/v1/auth
+/api/v1/users
+/api/v1/states
+/api/v1/districts
+/api/v1/destinations
+/api/v1/categories
+/api/v1/moods
+/api/v1/discovery
+/api/v1/search
+/api/v1/maps
+/api/v1/reviews
+/api/v1/community
+/api/v1/questions
+/api/v1/collections
+/api/v1/saved
+/api/v1/submissions
+/api/v1/moderation
+/api/v1/tourism-statistics
+/api/v1/analytics
+/api/v1/notifications
+/api/v1/trips
+```
+
+Implement:
+- Authentication.
+- Role-based permissions.
+- Pagination.
+- Filtering.
+- Sorting.
+- Request validation.
+- Error handling.
+- Rate limiting.
+- Logging.
+- API documentation.
+- Secure file upload.
+- Database transactions.
+
+Provide clear API contracts for the Android frontend.
+
+---
+
+# 26. ANDROID DEVICE INTEGRATION
+
+Implement appropriate Android capabilities.
+
+## Location
+
+- Request foreground location permission only when necessary.
+- Show current location when permitted.
+- Support manual location selection.
+- Handle denied permissions.
+- Do not collect location continuously without a clear need.
+
+## Camera and gallery
+
+Use Android Photo Picker where appropriate.
+
+Support:
+- Selecting destination images.
+- Uploading community photographs.
+- Profile picture updates.
+- Image previews.
+
+## Sharing
+
+Use Android's native share sheet for:
+- Destination links.
+- Collections.
+- Trip plans.
+- Community experiences.
+
+## Security
+
+- Store tokens securely.
+- Use Android Keystore-backed protection.
+- Validate network requests.
+- Avoid storing secrets in source code.
+- Protect local sensitive information.
+
+## Local storage
+
+Use Room for suitable local caching:
+- Saved destinations for guests.
+- Recently viewed destinations.
+- Search history.
+- Cached destination details.
+
+Use DataStore for preferences.
+
+Use WorkManager for suitable background operations.
+
+---
+
+# 27. PERFORMANCE, SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Server-side validation.
+- Secure image uploads.
+- File type and file size validation.
+- Rate limiting.
+- API key restrictions.
+- Database backups.
+- Error monitoring.
+- Privacy-aware location handling.
+- Account deletion.
+- Data retention policies.
+- Spam prevention.
+- Abuse reporting.
+
+## Performance
+
+- Paginate destination results.
+- Compress photographs.
+- Use image caching.
+- Load map markers efficiently.
+- Avoid loading every destination at once.
+- Use database indexes.
+- Cache appropriate read-heavy information.
+- Handle slow connections.
+- Preserve form data where appropriate.
+- Avoid unnecessary network requests.
+
+Provide:
+- Loading states.
+- Empty states.
+- Error states.
+- Offline states.
+- Retry actions.
+
+Do not claim offline map support unless it has actually been implemented.
+
+---
+
+# 28. COMPLETE REQUIRED ANDROID SCREENS
+
+Build and connect the following screens:
+
+1. Splash.
+2. Onboarding.
+3. Login.
+4. Registration.
+5. Forgot Password.
+6. Home.
+7. Search.
+8. Search Results.
+9. Explore.
+10. Filters.
+11. Kerala District Overview.
+12. Individual District Details.
+13. Interactive Map.
+14. Crowd Compass.
+15. Destination Preview.
+16. Destination Details.
+17. Destination Gallery.
+18. Reviews.
+19. Questions and Answers.
+20. Community Feed.
+21. Community Post Details.
+22. Create Community Post.
+23. Add Destination.
+24. Submission Status.
+25. Saved Destinations.
+26. Collections.
+27. Create Collection.
+28. Notifications.
+29. AI Discovery Assistant.
+30. Trip Planner.
+31. Trip Details.
+32. User Profile.
+33. Edit Profile.
+34. Settings.
+35. Language Selection.
+36. Theme Selection.
+37. Report Content.
+38. Admin Moderation.
+39. Admin Destination Review.
+40. Admin Submission Review.
+
+Every screen must have working navigation and appropriate states.
+
+Do not create decorative or non-functional buttons.
+
+---
+
+# 29. UI/UX QUALITY REQUIREMENTS
+
+The Android application must:
+
+- Follow the IDAM design system.
+- Respect Android safe areas.
+- Support different screen sizes.
+- Support system font scaling.
+- Maintain accessible colour contrast.
+- Use appropriate touch targets.
+- Provide keyboard-aware layouts.
+- Handle Android back navigation.
+- Support deep links.
+- Use consistent components.
+- Have smooth animations.
+- Avoid excessive visual clutter.
+- Maintain a premium photography-led appearance.
+
+Use native Android interaction patterns.
+
+Do not make the mobile app look like a desktop website compressed onto a phone.
+
+---
+
+# 30. TESTING REQUIREMENTS
+
+Implement:
+
+- Unit tests.
+- ViewModel tests.
+- Repository tests.
+- API integration tests.
+- Database tests.
+- Compose UI tests.
+- Navigation tests.
+- Permission-flow tests.
+- Authentication tests.
+
+Test the following real workflows:
+
+1. Open app as a guest.
+2. Browse destinations.
+3. Search for a destination.
+4. Filter destinations by district.
+5. Open a district page.
+6. View a destination.
+7. Open its Google Maps directions.
+8. Save a destination.
+9. Create a collection.
+10. Register an account.
+11. Sync guest saves.
+12. Submit a destination.
+13. Review a submission as a moderator.
+14. Publish an approved destination.
+15. Write a review.
+16. Use AI discovery.
+17. View Crowd Compass.
+18. Change language.
+19. Change theme.
+20. Handle denied location permission.
+21. Handle network failure.
+
+Test across different Android devices and screen sizes.
+
+---
+
+# 31. DEVELOPMENT PHASES
+
+Implement the application in controlled phases.
+
+## Phase 1 — Foundation
+- Android project setup.
+- Kotlin and Compose configuration.
+- Design system.
+- Architecture.
+- Navigation.
+- Backend connection.
+- Database foundation.
+- Authentication.
+
+## Phase 2 — Core Discovery
+- Home.
+- Search.
+- Explore.
+- Filters.
+- District pages.
+- Destination cards.
+
+## Phase 3 — Maps
+- Google Maps.
+- Location.
+- Destination markers.
+- Nearby discovery.
+- Directions.
+- Crowd Compass.
+
+## Phase 4 — Destination Experience
+- Destination details.
+- Gallery.
+- Reviews.
+- Questions and answers.
+- Saved destinations.
+- Collections.
+
+## Phase 5 — Community
+- Community feed.
+- Posts.
+- Comments.
+- Traveller experiences.
+- User profiles.
+- Reporting.
+
+## Phase 6 — Destination Contributions
+- Add destination.
+- Image upload.
+- Evidence.
+- Duplicate detection.
+- Moderation.
+
+## Phase 7 — AI and Trip Planning
+- Natural-language discovery.
+- Recommendation engine.
+- Trip planning.
+- Grounded AI responses.
+
+## Phase 8 — Administration
+- Admin integration.
+- Verification.
+- Tourism data management.
+- Analytics.
+- Moderation.
+
+## Phase 9 — Release Preparation
+- Testing.
+- Performance optimisation.
+- Security checks.
+- Bug fixing.
+- APK build.
+- AAB build.
+- Release documentation.
+
+Keep the project buildable at the end of every phase.
+
+---
+
+# 32. FINAL DELIVERABLES
+
+The final project must include:
+
+1. Complete Android Studio project.
+2. Kotlin source code.
+3. Jetpack Compose UI.
+4. Gradle configuration.
+5. Backend source code or backend integration.
+6. Database schema and migrations.
+7. API documentation.
+8. Google Maps integration.
+9. Authentication.
+10. Android permissions configuration.
+11. App icon.
+12. Splash screen.
+13. English and Malayalam support.
+14. Testing suite.
+15. Setup documentation.
+16. Environment configuration instructions.
+17. Debug APK.
+18. Release-ready Android App Bundle (AAB), once signing credentials are configured.
+
+Never claim an APK or AAB has been generated unless it has actually been built.
+
+---
+
+# 33. FINAL DEVELOPMENT INSTRUCTIONS
+
+Before writing code:
+
+1. Inspect all supplied IDAM reference files.
+2. Inspect the project blueprint.
+3. Inspect the Google Maps integration specification.
+4. Inspect the Kerala destination workbook.
+5. Inspect the logo and branding references.
+6. Inspect existing UI/UX references.
+7. Identify existing backend services.
+8. Identify missing configurations.
+9. Prepare a technical implementation plan.
+
+Then start building the actual application.
+
+Do not stop after producing a plan.
+
+Do not return only a design mockup.
+
+Do not replace Kotlin with Flutter or React Native.
+
+Do not replace the specified backend with a disconnected frontend demonstration.
+
+Do not remove essential features without explaining the technical reason.
+
+When external credentials are required, identify them and explain exactly how to configure them.
+
+Keep the architecture consistent throughout all development phases.
+
+Prioritise working functionality, data integrity, maintainability and user experience over superficial visual completion.
+
+## FINAL PRODUCT OBJECTIVE
+
+Build IDAM as a complete, premium, scalable Android destination discovery platform.
+
+An application where people can explore Kerala beyond familiar destinations, discover meaningful places, understand their geographical context, learn from local knowledge, share experiences and plan their next journey.
+
+**IDAM — Every place has a story.**

@@ -1,0 +1,6 @@
+{
+  "name": "IDAM",
+  "description": "Every place has a story. Destination discovery and travel intelligence platform for Kerala's 14 districts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

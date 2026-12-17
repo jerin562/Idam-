@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">IDAM</string>
+    <string name="tagline">ഓരോ ഇടത്തിനും ഒരു കഥയുണ്ട്.</string>
+    <string name="nav_home">ഹോം</string>
+    <string name="nav_explore">അന്വേഷിക്കുക</string>
+    <string name="nav_map">മാപ്പ്</string>
+    <string name="nav_saved">സേവ് ചെയ്തവ</string>
+    <string name="nav_profile">പ്രൊഫൈൽ</string>
+</resources>

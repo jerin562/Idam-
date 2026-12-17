@@ -1,0 +1,162 @@
+{
+  "type": "FeatureCollection",
+  "name": "kerala_14_districts",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Kasaragod", "region": "North", "centerLat": 12.4996, "centerLng": 74.9869 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [74.88, 12.79], [75.15, 12.76], [75.34, 12.68], [75.42, 12.48],
+          [75.30, 12.28], [75.12, 12.16], [75.04, 12.22], [74.95, 12.46], [74.88, 12.79]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kannur", "region": "North", "centerLat": 11.8745, "centerLng": 75.3704 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [75.12, 12.16], [75.30, 12.28], [75.62, 12.20], [75.86, 12.04],
+          [75.88, 11.82], [75.72, 11.68], [75.52, 11.72], [75.36, 11.86], [75.18, 12.02], [75.12, 12.16]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Wayanad", "region": "North", "centerLat": 11.6854, "centerLng": 76.1320 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [75.86, 12.04], [76.12, 11.96], [76.38, 11.86], [76.44, 11.64],
+          [76.36, 11.46], [76.14, 11.44], [75.94, 11.54], [75.88, 11.82], [75.86, 12.04]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kozhikode", "region": "North", "centerLat": 11.2588, "centerLng": 75.7804 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [75.52, 11.72], [75.72, 11.68], [75.88, 11.82], [75.94, 11.54],
+          [76.14, 11.44], [76.04, 11.26], [75.84, 11.16], [75.68, 11.30], [75.56, 11.52], [75.52, 11.72]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Malappuram", "region": "North", "centerLat": 11.0510, "centerLng": 76.0711 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [75.84, 11.16], [76.04, 11.26], [76.14, 11.44], [76.36, 11.46],
+          [76.46, 11.22], [76.34, 10.98], [76.12, 10.82], [75.92, 10.86], [75.84, 11.16]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Palakkad", "region": "Central", "centerLat": 10.7867, "centerLng": 76.6548 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.36, 11.46], [76.54, 11.24], [76.78, 11.06], [76.92, 10.76],
+          [76.88, 10.42], [76.64, 10.46], [76.38, 10.62], [76.12, 10.82],
+          [76.34, 10.98], [76.46, 11.22], [76.36, 11.46]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Thrissur", "region": "Central", "centerLat": 10.5276, "centerLng": 76.2144 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [75.92, 10.86], [76.12, 10.82], [76.38, 10.62], [76.64, 10.46],
+          [76.84, 10.30], [76.58, 10.18], [76.24, 10.18], [76.08, 10.36], [75.98, 10.62], [75.92, 10.86]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Ernakulam", "region": "Central", "centerLat": 9.9816, "centerLng": 76.2999 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.16, 10.22], [76.58, 10.18], [76.84, 10.30], [76.90, 10.08],
+          [76.72, 9.86], [76.46, 9.82], [76.24, 9.86], [76.18, 10.06], [76.16, 10.22]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Idukki", "region": "Central", "centerLat": 9.8494, "centerLng": 76.9683 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.84, 10.30], [77.18, 10.24], [77.26, 9.96], [77.24, 9.62],
+          [77.16, 9.40], [76.94, 9.48], [76.78, 9.66], [76.72, 9.86],
+          [76.90, 10.08], [76.84, 10.30]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kottayam", "region": "Central", "centerLat": 9.5916, "centerLng": 76.5222 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.38, 9.82], [76.72, 9.86], [76.78, 9.66], [76.94, 9.48],
+          [76.72, 9.40], [76.44, 9.44], [76.34, 9.62], [76.38, 9.82]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Alappuzha", "region": "South", "centerLat": 9.4981, "centerLng": 76.3388 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.24, 9.86], [76.38, 9.82], [76.34, 9.62], [76.44, 9.44],
+          [76.60, 9.26], [76.46, 9.10], [76.34, 9.26], [76.28, 9.52], [76.24, 9.86]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Pathanamthitta", "region": "South", "centerLat": 9.2648, "centerLng": 76.7870 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.60, 9.42], [76.94, 9.48], [77.16, 9.40], [77.24, 9.14],
+          [77.08, 9.04], [76.76, 9.08], [76.56, 9.20], [76.60, 9.42]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kollam", "region": "South", "centerLat": 8.8932, "centerLng": 76.6141 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.46, 9.10], [76.76, 9.08], [77.08, 9.04], [77.20, 8.88],
+          [77.10, 8.74], [76.82, 8.76], [76.56, 8.84], [76.46, 9.10]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Thiruvananthapuram", "region": "South", "centerLat": 8.5241, "centerLng": 76.9366 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.56, 8.84], [76.82, 8.76], [77.10, 8.74], [77.21, 8.54],
+          [77.09, 8.29], [76.88, 8.38], [76.72, 8.56], [76.56, 8.84]
+        ]]
+      }
+    }
+  ]
+}

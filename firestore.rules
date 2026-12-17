@@ -1,0 +1,495 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+             'email' in request.auth.token &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email == 'JerinThomas562@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !('' + field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    // --- Validation Helpers ---
+
+    function isValidUserProfile(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.displayName, 1, 60) &&
+             (!('email' in data) || data.email == null || isValidString(data.email, 0, 120)) &&
+             (!('bio' in data) || data.bio == null || isValidString(data.bio, 0, 300)) &&
+             (!('photoUrl' in data) || data.photoUrl == null || isValidString(data.photoUrl, 0, 500)) &&
+             data.preferredLanguage in ['en', 'ml'] &&
+             data.preferredTheme in ['SYSTEM', 'LIGHT', 'DARK'] &&
+             (!('travelInterests' in data) || isValidStringList(data.travelInterests, 12)) &&
+             (!('notificationsEnabled' in data) || data.notificationsEnabled is bool) &&
+             data.role in ['USER', 'MODERATOR'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSavedSpot(data) {
+      return isValidString(data.spotId, 1, 128) &&
+             isValidString(data.spotName, 1, 160) &&
+             isValidString(data.district, 1, 60) &&
+             isValidString(data.category, 1, 60) &&
+             (!('note' in data) || data.note == null || isValidString(data.note, 0, 300)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUserCollection(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.title, 1, 80) &&
+             (!('description' in data) || data.description == null || isValidString(data.description, 0, 300)) &&
+             isValidStringList(data.spotIds, 100) &&
+             data.visibility in ['PRIVATE', 'PUBLIC'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTripPlan(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.title, 1, 100) &&
+             (!('startDate' in data) || data.startDate == null || isValidString(data.startDate, 0, 30)) &&
+             (!('endDate' in data) || data.endDate == null || isValidString(data.endDate, 0, 30)) &&
+             (!('notes' in data) || data.notes == null || isValidString(data.notes, 0, 500)) &&
+             isValidStringList(data.spotIds, 30) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNotification(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.title, 1, 120) &&
+             isValidString(data.body, 1, 500) &&
+             isValidString(data.type, 1, 50) &&
+             (!('targetId' in data) || data.targetId == null || isValidString(data.targetId, 0, 128)) &&
+             data.unread is bool &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidDestination(data) {
+      return isValidString(data.name, 2, 160) &&
+             isValidString(data.district, 2, 60) &&
+             isValidString(data.state, 2, 60) &&
+             isValidString(data.category, 2, 60) &&
+             (!('description' in data) || data.description == null || isValidString(data.description, 0, 2000)) &&
+             (!('latitude' in data) || data.latitude == null || (data.latitude is number && data.latitude >= -90 && data.latitude <= 90)) &&
+             (!('longitude' in data) || data.longitude == null || (data.longitude is number && data.longitude >= -180 && data.longitude <= 180)) &&
+             data.publicationStatus in ['RESEARCH_LEAD', 'PENDING_VERIFICATION', 'VERIFIED', 'PUBLISHED', 'NEEDS_UPDATE', 'REJECTED', 'ARCHIVED'] &&
+             (!('verificationStatus' in data) || data.verificationStatus == null || isValidString(data.verificationStatus, 0, 80)) &&
+             (!('genuinenessScore' in data) || data.genuinenessScore == null || (data.genuinenessScore is number && data.genuinenessScore >= 0 && data.genuinenessScore <= 10)) &&
+             (!('hiddenGemScore' in data) || data.hiddenGemScore == null || (data.hiddenGemScore is number && data.hiddenGemScore >= 0 && data.hiddenGemScore <= 10)) &&
+             (!('sourceName' in data) || data.sourceName == null || isValidString(data.sourceName, 0, 120)) &&
+             (!('sourceUrl' in data) || data.sourceUrl == null || isValidString(data.sourceUrl, 0, 500)) &&
+             (!('howToReach' in data) || data.howToReach == null || isValidString(data.howToReach, 0, 500)) &&
+             (!('bestSeason' in data) || data.bestSeason == null || isValidString(data.bestSeason, 0, 120)) &&
+             (!('entryFee' in data) || data.entryFee == null || isValidString(data.entryFee, 0, 120)) &&
+             (!('accessibility' in data) || data.accessibility == null || isValidString(data.accessibility, 0, 200)) &&
+             (!('safetyNotes' in data) || data.safetyNotes == null || isValidString(data.safetyNotes, 0, 400)) &&
+             (!('moods' in data) || isValidStringList(data.moods, 10)) &&
+             isValidString(data.createdBy, 1, 128) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSubmission(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.authorName, 1, 60) &&
+             isValidString(data.name, 2, 160) &&
+             isValidString(data.district, 2, 60) &&
+             isValidString(data.category, 2, 60) &&
+             isValidString(data.description, 10, 2000) &&
+             (!('locationLabel' in data) || data.locationLabel == null || isValidString(data.locationLabel, 0, 200)) &&
+             data.latitude is number && data.latitude >= -90 && data.latitude <= 90 &&
+             data.longitude is number && data.longitude >= -180 && data.longitude <= 180 &&
+             (!('sourceLink' in data) || data.sourceLink == null || isValidString(data.sourceLink, 0, 500)) &&
+             (!('accessNotes' in data) || data.accessNotes == null || isValidString(data.accessNotes, 0, 500)) &&
+             data.status in ['PENDING_REVIEW', 'NEEDS_CORRECTION', 'APPROVED', 'REJECTED'] &&
+             (!('moderatorFeedback' in data) || data.moderatorFeedback == null || isValidString(data.moderatorFeedback, 0, 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReview(data) {
+      return isValidString(data.spotId, 1, 128) &&
+             isValidString(data.spotName, 1, 160) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.authorName, 1, 60) &&
+             data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+             isValidString(data.reviewText, 5, 1500) &&
+             (!('visitDate' in data) || data.visitDate == null || isValidString(data.visitDate, 0, 40)) &&
+             data.moderationStatus in ['PUBLISHED', 'HIDDEN', 'FLAGGED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidQuestion(data) {
+      return isValidString(data.spotId, 1, 128) &&
+             isValidString(data.spotName, 1, 160) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.authorName, 1, 60) &&
+             isValidString(data.questionText, 5, 600) &&
+             data.answerCount is int && data.answerCount >= 0 && data.answerCount <= 1000 &&
+             (!('latestAnswer' in data) || data.latestAnswer == null || isValidString(data.latestAnswer, 0, 800)) &&
+             (!('latestAnswerAuthor' in data) || data.latestAnswerAuthor == null || isValidString(data.latestAnswerAuthor, 0, 60)) &&
+             data.moderationStatus in ['PUBLISHED', 'HIDDEN', 'FLAGGED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAnswer(data) {
+      return isValidString(data.questionId, 1, 128) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.authorName, 1, 60) &&
+             isValidString(data.answerText, 2, 1000) &&
+             data.moderationStatus in ['PUBLISHED', 'HIDDEN', 'FLAGGED'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCommunityPost(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.authorName, 1, 60) &&
+             (!('spotId' in data) || data.spotId == null || isValidString(data.spotId, 0, 128)) &&
+             (!('spotName' in data) || data.spotName == null || isValidString(data.spotName, 0, 160)) &&
+             isValidString(data.district, 2, 60) &&
+             isValidString(data.title, 3, 140) &&
+             isValidString(data.body, 10, 2500) &&
+             data.postType in ['EXPERIENCE', 'TIP', 'PHOTO_STORY'] &&
+             data.moderationStatus in ['PUBLISHED', 'HIDDEN', 'FLAGGED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReport(data) {
+      return isValidString(data.reporterId, 1, 128) &&
+             data.targetType in ['DESTINATION', 'REVIEW', 'QUESTION', 'COMMUNITY_POST'] &&
+             isValidString(data.targetId, 1, 128) &&
+             isValidString(data.reason, 3, 120) &&
+             (!('details' in data) || data.details == null || isValidString(data.details, 0, 600)) &&
+             data.status in ['OPEN', 'RESOLVED', 'DISMISSED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidModerationLog(data) {
+      return isValidString(data.moderatorId, 1, 128) &&
+             isValidString(data.moderatorEmail, 3, 120) &&
+             isValidString(data.targetType, 2, 60) &&
+             isValidString(data.targetId, 1, 128) &&
+             isValidString(data.action, 2, 60) &&
+             isValidString(data.reason, 2, 500) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSpotActivity(data) {
+      return isValidString(data.userId, 1, 128) &&
+             isValidString(data.spotId, 1, 128) &&
+             isValidString(data.district, 2, 60) &&
+             data.eventType in ['PAGE_VIEW', 'SAVE', 'DIRECTIONS_CLICK', 'CHECK_IN'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().role == 'USER' &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'preferredLanguage', 'preferredTheme', 'role', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'bio', 'photoUrl', 'preferredLanguage', 'preferredTheme', 'travelInterests', 'notificationsEnabled', 'role', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         (isOwner(userId) &&
+                          incoming().role == existing().role &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'bio', 'photoUrl', 'preferredLanguage', 'preferredTheme', 'travelInterests', 'notificationsEnabled', 'updatedAt'])) ||
+                         isBootstrappedAdmin()
+                       );
+
+      allow delete: if isOwner(userId) || isBootstrappedAdmin();
+
+      match /saved_spots/{spotId} {
+        allow get: if isOwner(userId) && isValidId(spotId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(spotId) &&
+                         incoming().keys().hasAll(['spotId', 'spotName', 'district', 'category', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['spotId', 'spotName', 'district', 'category', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidSavedSpot(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(spotId) &&
+                         isValidSavedSpot(incoming()) &&
+                         incoming().spotId == existing().spotId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['spotName', 'district', 'category', 'note', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(spotId);
+      }
+
+      match /collections/{collectionId} {
+        allow get: if isOwner(userId) && isValidId(collectionId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(collectionId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'title', 'spotIds', 'visibility', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'description', 'spotIds', 'visibility', 'createdAt', 'updatedAt']) &&
+                         isValidUserCollection(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(collectionId) &&
+                         isValidUserCollection(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'spotIds', 'visibility', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(collectionId);
+      }
+
+      match /trips/{tripId} {
+        allow get: if isOwner(userId) && isValidId(tripId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(tripId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'title', 'spotIds', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'startDate', 'endDate', 'notes', 'spotIds', 'createdAt', 'updatedAt']) &&
+                         isValidTripPlan(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(tripId) &&
+                         isValidTripPlan(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'startDate', 'endDate', 'notes', 'spotIds', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(tripId);
+      }
+
+      match /notifications/{notificationId} {
+        allow get: if isOwner(userId) && isValidId(notificationId);
+        allow list: if isOwner(userId);
+        allow create: if (isOwner(userId) || isBootstrappedAdmin()) &&
+                         isValidId(notificationId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll(['userId', 'title', 'body', 'type', 'unread', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'body', 'type', 'targetId', 'unread', 'createdAt']) &&
+                         isValidNotification(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(notificationId) &&
+                         isValidNotification(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['unread']);
+        allow delete: if isOwner(userId) && isValidId(notificationId);
+      }
+    }
+
+    match /destinations/{spotId} {
+      allow get: if isSignedIn() && isValidId(spotId) && (existing().publicationStatus == 'PUBLISHED' || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().publicationStatus == 'PUBLISHED' || isBootstrappedAdmin());
+      allow create: if isBootstrappedAdmin() && isValidId(spotId) && isValidDestination(incoming());
+      allow update: if isBootstrappedAdmin() && isValidId(spotId) && isValidDestination(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isBootstrappedAdmin() && isValidId(spotId);
+    }
+
+    match /submissions/{submissionId} {
+      allow get: if isSignedIn() && isValidId(submissionId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(submissionId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'PENDING_REVIEW' &&
+                       incoming().keys().hasAll(['userId', 'authorName', 'name', 'district', 'category', 'description', 'latitude', 'longitude', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'authorName', 'name', 'district', 'category', 'description', 'locationLabel', 'latitude', 'longitude', 'sourceLink', 'accessNotes', 'status', 'moderatorFeedback', 'createdAt', 'updatedAt']) &&
+                       isValidSubmission(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(submissionId) &&
+                       isValidSubmission(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         isBootstrappedAdmin() ||
+                         (existing().userId == request.auth.uid &&
+                          existing().status == 'NEEDS_CORRECTION' &&
+                          incoming().status == 'PENDING_REVIEW' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'district', 'category', 'description', 'locationLabel', 'latitude', 'longitude', 'sourceLink', 'accessNotes', 'status', 'updatedAt']))
+                       );
+      allow delete: if isSignedIn() && isValidId(submissionId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isSignedIn() && isValidId(reviewId) && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(reviewId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().moderationStatus == 'PUBLISHED' &&
+                       incoming().keys().hasAll(['spotId', 'spotName', 'userId', 'authorName', 'rating', 'reviewText', 'moderationStatus', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['spotId', 'spotName', 'userId', 'authorName', 'rating', 'reviewText', 'visitDate', 'moderationStatus', 'createdAt', 'updatedAt']) &&
+                       isValidReview(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(reviewId) &&
+                       isValidReview(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().spotId == existing().spotId &&
+                       incoming().createdAt == existing().createdAt && (
+                         (existing().userId == request.auth.uid &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'reviewText', 'visitDate', 'updatedAt'])) ||
+                         isBootstrappedAdmin()
+                       );
+      allow delete: if isSignedIn() && isValidId(reviewId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+    }
+
+    match /questions/{questionId} {
+      allow get: if isSignedIn() && isValidId(questionId) && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(questionId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().answerCount == 0 &&
+                       incoming().moderationStatus == 'PUBLISHED' &&
+                       incoming().keys().hasAll(['spotId', 'spotName', 'userId', 'authorName', 'questionText', 'answerCount', 'moderationStatus', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['spotId', 'spotName', 'userId', 'authorName', 'questionText', 'answerCount', 'latestAnswer', 'latestAnswerAuthor', 'moderationStatus', 'createdAt', 'updatedAt']) &&
+                       isValidQuestion(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(questionId) &&
+                       isValidQuestion(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().spotId == existing().spotId &&
+                       incoming().createdAt == existing().createdAt && (
+                         isBootstrappedAdmin() ||
+                         (existing().userId == request.auth.uid &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['questionText', 'updatedAt'])) ||
+                         (incoming().diff(existing()).affectedKeys().hasOnly(['answerCount', 'latestAnswer', 'latestAnswerAuthor', 'updatedAt']) &&
+                          incoming().answerCount == existing().answerCount + 1)
+                       );
+      allow delete: if isSignedIn() && isValidId(questionId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+
+      match /answers/{answerId} {
+        allow get: if isSignedIn() && isValidId(answerId) && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+        allow list: if isSignedIn() && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+        allow create: if isSignedIn() &&
+                         isValidId(answerId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().questionId == questionId &&
+                         incoming().moderationStatus == 'PUBLISHED' &&
+                         incoming().keys().hasAll(['questionId', 'userId', 'authorName', 'answerText', 'moderationStatus', 'createdAt']) &&
+                         incoming().keys().hasOnly(['questionId', 'userId', 'authorName', 'answerText', 'moderationStatus', 'createdAt']) &&
+                         isValidAnswer(incoming()) &&
+                         exists(/databases/$(database)/documents/questions/$(questionId));
+        allow delete: if isSignedIn() && isValidId(answerId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      }
+    }
+
+    match /community_posts/{postId} {
+      allow get: if isSignedIn() && isValidId(postId) && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().moderationStatus == 'PUBLISHED' || existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(postId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().moderationStatus == 'PUBLISHED' &&
+                       incoming().keys().hasAll(['userId', 'authorName', 'district', 'title', 'body', 'postType', 'moderationStatus', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'authorName', 'spotId', 'spotName', 'district', 'title', 'body', 'postType', 'moderationStatus', 'createdAt', 'updatedAt']) &&
+                       isValidCommunityPost(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(postId) &&
+                       isValidCommunityPost(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         (existing().userId == request.auth.uid &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'postType', 'district', 'spotId', 'spotName', 'updatedAt'])) ||
+                         isBootstrappedAdmin()
+                       );
+      allow delete: if isSignedIn() && isValidId(postId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+    }
+
+    match /reports/{reportId} {
+      allow get: if isSignedIn() && isValidId(reportId) && (existing().reporterId == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().reporterId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       incoming().reporterId == request.auth.uid &&
+                       incoming().status == 'OPEN' &&
+                       incoming().keys().hasAll(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['reporterId', 'targetType', 'targetId', 'reason', 'details', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidReport(incoming());
+      allow update: if isBootstrappedAdmin() &&
+                       isValidId(reportId) &&
+                       isValidReport(incoming()) &&
+                       incoming().reporterId == existing().reporterId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isBootstrappedAdmin() && isValidId(reportId);
+    }
+
+    match /moderation_logs/{logId} {
+      allow get: if isBootstrappedAdmin() && isValidId(logId);
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() &&
+                       isValidId(logId) &&
+                       incoming().moderatorId == request.auth.uid &&
+                       incoming().keys().hasAll(['moderatorId', 'moderatorEmail', 'targetType', 'targetId', 'action', 'reason', 'createdAt']) &&
+                       incoming().keys().hasOnly(['moderatorId', 'moderatorEmail', 'targetType', 'targetId', 'action', 'reason', 'createdAt']) &&
+                       isValidModerationLog(incoming());
+      allow update, delete: if false;
+    }
+
+    match /spot_activity/{activityId} {
+      allow get: if isSignedIn() && isValidId(activityId) && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(activityId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'spotId', 'district', 'eventType', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'spotId', 'district', 'eventType', 'createdAt']) &&
+                       isValidSpotActivity(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, preferences, and role",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "bio": { "type": "string", "description": "Short traveler biography" },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ml"] },
+        "preferredTheme": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "travelInterests": { "type": "array", "description": "Selected mood or category interests" },
+        "notificationsEnabled": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["USER", "MODERATOR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "preferredTheme", "role", "createdAt", "updatedAt"]
+    },
+    "SavedSpot": {
+      "title": "SavedSpot",
+      "description": "User saved destination bookmark",
+      "type": "object",
+      "properties": {
+        "spotId": { "type": "string" },
+        "spotName": { "type": "string" },
+        "district": { "type": "string" },
+        "category": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spotId", "spotName", "district", "category", "createdAt", "updatedAt"]
+    },
+    "UserCollection": {
+      "title": "UserCollection",
+      "description": "User curated destination collection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "spotIds": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "spotIds", "visibility", "createdAt", "updatedAt"]
+    },
+    "TripPlan": {
+      "title": "TripPlan",
+      "description": "User destination itinerary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "spotIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "spotIds", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "User notification entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "targetId": { "type": "string" },
+        "unread": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "unread", "createdAt"]
+    },
+    "Destination": {
+      "title": "Destination",
+      "description": "Approved cloud destination record",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "publicationStatus": { "type": "string", "enum": ["RESEARCH_LEAD", "PENDING_VERIFICATION", "VERIFIED", "PUBLISHED", "NEEDS_UPDATE", "REJECTED", "ARCHIVED"] },
+        "verificationStatus": { "type": "string" },
+        "genuinenessScore": { "type": "number" },
+        "hiddenGemScore": { "type": "number" },
+        "sourceName": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "howToReach": { "type": "string" },
+        "bestSeason": { "type": "string" },
+        "entryFee": { "type": "string" },
+        "accessibility": { "type": "string" },
+        "safetyNotes": { "type": "string" },
+        "moods": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "district", "state", "category", "publicationStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "DestinationSubmission": {
+      "title": "DestinationSubmission",
+      "description": "User-submitted destination awaiting moderation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "name": { "type": "string" },
+        "district": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "locationLabel": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "sourceLink": { "type": "string" },
+        "accessNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_REVIEW", "NEEDS_CORRECTION", "APPROVED", "REJECTED"] },
+        "moderatorFeedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "name", "district", "category", "description", "latitude", "longitude", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Traveller review for a destination",
+      "type": "object",
+      "properties": {
+        "spotId": { "type": "string" },
+        "spotName": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "reviewText": { "type": "string" },
+        "visitDate": { "type": "string" },
+        "moderationStatus": { "type": "string", "enum": ["PUBLISHED", "HIDDEN", "FLAGGED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spotId", "spotName", "userId", "authorName", "rating", "reviewText", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Destination community question",
+      "type": "object",
+      "properties": {
+        "spotId": { "type": "string" },
+        "spotName": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "questionText": { "type": "string" },
+        "answerCount": { "type": "integer" },
+        "latestAnswer": { "type": "string" },
+        "latestAnswerAuthor": { "type": "string" },
+        "moderationStatus": { "type": "string", "enum": ["PUBLISHED", "HIDDEN", "FLAGGED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spotId", "spotName", "userId", "authorName", "questionText", "answerCount", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "Answer": {
+      "title": "Answer",
+      "description": "Community answer to a destination question",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "answerText": { "type": "string" },
+        "moderationStatus": { "type": "string", "enum": ["PUBLISHED", "HIDDEN", "FLAGGED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "userId", "authorName", "answerText", "moderationStatus", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Traveller story, tip, or experience post",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "spotId": { "type": "string" },
+        "spotName": { "type": "string" },
+        "district": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "postType": { "type": "string", "enum": ["EXPERIENCE", "TIP", "PHOTO_STORY"] },
+        "moderationStatus": { "type": "string", "enum": ["PUBLISHED", "HIDDEN", "FLAGGED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "district", "title", "body", "postType", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Abuse or inaccurate destination info report",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["DESTINATION", "REVIEW", "QUESTION", "COMMUNITY_POST"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationLog": {
+      "title": "ModerationLog",
+      "description": "Immutable moderator action log",
+      "type": "object",
+      "properties": {
+        "moderatorId": { "type": "string" },
+        "moderatorEmail": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "action": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["moderatorId", "moderatorEmail", "targetType", "targetId", "action", "reason", "createdAt"]
+    },
+    "SpotActivity": {
+      "title": "SpotActivity",
+      "description": "IDAM platform activity event (view, save, directions, check-in)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "spotId": { "type": "string" },
+        "district": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["PAGE_VIEW", "SAVE", "DIRECTIONS_CLICK", "CHECK_IN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "spotId", "district", "eventType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-scoped user profile and preferences"
+    },
+    "/users/{userId}/saved_spots/{spotId}": {
+      "schema": { "$ref": "SavedSpot" },
+      "description": "User saved destination bookmarks"
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "UserCollection" },
+      "description": "User curated collections"
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "TripPlan" },
+      "description": "User trip itineraries"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "UserNotification" },
+      "description": "User notifications"
+    },
+    "/destinations/{spotId}": {
+      "schema": { "$ref": "Destination" },
+      "description": "Published community-approved destinations"
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "DestinationSubmission" },
+      "description": "Pending and reviewed destination submissions"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Destination visitor reviews"
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "Question" },
+      "description": "Destination Q&A threads"
+    },
+    "/questions/{questionId}/answers/{answerId}": {
+      "schema": { "$ref": "Answer" },
+      "description": "Answers to destination questions"
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "CommunityPost" },
+      "description": "Traveller stories and local tips"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "ContentReport" },
+      "description": "User reports for moderation"
+    },
+    "/moderation_logs/{logId}": {
+      "schema": { "$ref": "ModerationLog" },
+      "description": "Immutable moderation audit trail"
+    },
+    "/spot_activity/{activityId}": {
+      "schema": { "$ref": "SpotActivity" },
+      "description": "IDAM discovery engagement telemetry"
+    }
+  }
+}
